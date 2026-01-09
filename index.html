@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Box | طعم لا يقاوم</title>
+    <!-- خط تجوال العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #D32F2F;
+            --accent-red: #ff1744;
+            --cheese-yellow: #FFC107;
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* --- الهيدر والقائمة --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-white);
+            background: var(--primary-red);
+            padding: 5px 15px;
+            transform: skew(-10deg);
+            border: 2px solid var(--cheese-yellow);
+            box-shadow: 5px 5px 0px rgba(255, 193, 7, 0.5);
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--cheese-yellow);
+            border: 2px solid var(--cheese-yellow);
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .nav-btn:hover {
+            background: var(--cheese-yellow);
+            color: #000;
+        }
+
+        /* --- القسم الرئيسي (Hero 3D) --- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 1000px; /* أساس الـ 3D */
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a0505 0%, #000000 70%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transform: translateZ(50px); /* تقديم النص للأمام */
+        }
+        
+        .hero span { color: var(--cheese-yellow); }
+
+        .pizza-3d-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out; /* نعومة الحركة */
+        }
+
+        .pizza-img {
+            width: 100%;
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6));
+            animation: float 6s ease-in-out infinite;
+            transform: translateZ(100px); /* البيتزا بارزة أكثر من النص */
+        }
+
+        .smoke-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(-50px);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(211, 47, 47, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(5deg) translateZ(100px); }
+            50% { transform: translateY(-20px) rotate(5deg) translateZ(100px); }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* --- قسم المنيو المصغر --- */
+        .menu-section {
+            padding: 80px 10%;
+            background: #111;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--cheese-yellow);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px rgba(211, 47, 47, 0.2);
+        }
+
+        .menu-card img {
+            width: 180px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        
+        .menu-card:hover img { transform: rotate(15deg) scale(1.1); }
+
+        .menu-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .menu-card p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 15px; }
+        .price { color: var(--cheese-yellow); font-size: 1.3rem; font-weight: bold; display: block; margin-bottom: 15px; }
+
+        .add-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- قسم التقييمات --- */
+        .reviews-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #111, #000);
+            text-align: center;
+        }
+
+        .review-box {
+            background: rgba(255, 255, 255, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid var(--cheese-yellow);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        /* --- قسم التواصل والفوتر --- */
+        .footer {
+            background: #050505;
+            padding: 60px 20px;
+            border-top: 2px solid #333;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .contact-info h2 { color: var(--primary-red); margin-bottom: 20px; font-size: 2rem; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1.2rem; }
+        .contact-item i { color: var(--cheese-yellow); font-size: 1.5rem; }
+
+        .social-links { display: flex; gap: 20px; margin-top: 30px; }
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--primary-red); transform: scale(1.1); }
+
+        .map-box {
+            flex: 1;
+            min-width: 300px;
+            height: 250px;
+            background: #222;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            border: 1px dashed #444;
+        }
+
+        /* للجوال */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .pizza-3d-container { width: 300px; height: 300px; }
+            .footer-container { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- القائمة العلوية -->
+    <nav>
+        <div class="logo">PIZZA BOX</div>
+        <a href="#contact" class="nav-btn">اطلب الآن 📞</a>
+    </nav>
+
+    <!-- القسم الرئيسي 3D -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="pizza-3d-container" id="pizza3D">
+                <div class="smoke-effect"></div>
+                <!-- صورة بيتزا بدون خلفية -->
+                <img src="https://pngimg.com/uploads/pizza/pizza_PNG44007.png" alt="Pizza 3D" class="pizza-img">
+            </div>
+            <h1>طعم السعادة <br> <span>في كل صندوق!</span></h1>
+            <p style="color: #ccc; font-size: 1.2rem; margin-top: 10px;">ساخنة.. مقرمشة.. وتصلك بسرعة البرق</p>
+        </div>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- قسم الأكثر طلباً -->
+    <section class="menu-section">
+        <h2 class="section-title">الأكثر مبيعاً 🔥</h2>
+        <div class="menu-grid">
+            <!-- كرت 1 -->
+            <div class="menu-card">
+                <img src="https://pngimg.com/uploads/pizza/pizza_PNG44007.png" alt="Pepperoni">
+                <h3>سوبر بيبروني</h3>
+                <p>بيبروني بقري، جبنة موزاريلا مضاعفة، صلصة خاصة</p>
+                <span class="price">35 ر.س</span>
+                <button class="add-btn">أضف للسلة</button>
+            </div>
+            <!-- كرت 2 -->
+            <div class="menu-card">
+                <img src="https://pngimg.com/uploads/pizza/pizza_PNG43991.png" alt="Veggie">
+                <h3>خضار مشكل</h3>
+                <p>فلفل ألوان، زيتون، فطر، بصل أحمر، طماطم</p>
+                <span class="price">30 ر.س</span>
+                <button class="add-btn">أضف للسلة</button>
+            </div>
+            <!-- كرت 3 -->
+            <div class="menu-card">
+                <img src="https://pngimg.com/uploads/pizza/pizza_PNG44023.png" alt="BBQ">
+                <h3>دجاج باربيكيو</h3>
+                <p>قطع دجاج مشوي، صوص باربيكيو مدخن، جبنة شيدر</p>
+                <span class="price">38 ر.س</span>
+                <button class="add-btn">أضف للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التقييمات -->
+    <section class="reviews-section">
+        <h2 class="section-title" style="font-size: 2rem;">رأي عشاق البيتزا 💬</h2>
+        <div class="review-box" id="reviewBox">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <div style="margin-bottom: 15px; color: var(--cheese-yellow);">⭐⭐⭐⭐⭐ 4.8/5</div>
+            <p id="reviewText" style="font-size: 1.3rem; line-height: 1.6;">"أفضل بيتزا جربتها! العجينة خفيفة والمكونات جداً طازجة"</p>
+            <p id="reviewAuthor" style="margin-top: 15px; color: gray; font-size: 0.9rem;">- أحمد العلي</p>
+        </div>
+    </section>
+
+    <!-- الفوتر والتواصل -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="contact-info">
+                <h2>تواصل معنا 🛵</h2>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>الرقم الموحد: <strong>9200-XXXX</strong></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتساب: <strong>050-123-4567</strong></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>الرياض، شارع التخصصي، حي النخيل</span>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- خريطة وهمية -->
+            <div class="map-box">
+                <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-left: 10px;"></i>
+                <h3>Google Maps Placeholder</h3>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 50px; color: #333;">© 2024 Pizza Box. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // --- 1. كود تحريك البيتزا 3D مع الماوس ---
+        const hero = document.querySelector('.hero');
+        const pizzaContainer = document.getElementById('pizza3D');
+
+        hero.addEventListener('mousemove', (e) => {
+            // حساب مركز الشاشة
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            // تطبيق الدوران
+            pizzaContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // إعادة البيتزا لوضعها الطبيعي عند خروج الماوس
+        hero.addEventListener('mouseleave', () => {
+            pizzaContainer.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+
+        // --- 2. كود تغيير التقييمات ---
+        const reviews = [
+            { text: "أفضل بيتزا جربتها! العجينة خفيفة والمكونات جداً طازجة", author: "أحمد العلي", rating: "4.8/5" },
+            { text: "التوصيل سريع جداً وصلني الأكل حااار 🔥", author: "سارة محمد", rating: "5.0/5" },
+            { text: "طعم الجبنة خيال، أنصح ببيتزا الباربيكيو وبشدة", author: "خالد الحربي", rating: "4.5/5" }
+        ];
+
+        let index = 0;
+        const reviewText = document.getElementById('reviewText');
+        const reviewAuthor = document.getElementById('reviewAuthor');
+
+        setInterval(() => {
+            index = (index + 1) % reviews.length;
+            // تأثير اختفاء بسيط
+            reviewText.style.opacity = 0;
+            
+            setTimeout(() => {
+                reviewText.innerText = `"${reviews[index].text}"`;
+                reviewAuthor.innerText = `- ${reviews[index].author}`;
+                reviewText.style.opacity = 1;
+            }, 500);
+            
+        }, 4000);
+    </script>
+
+</body>
+</html>
